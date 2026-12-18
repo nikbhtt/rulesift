@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Example reports
+        run: |
+          rulesift check examples/edge_firewall.csv --out out
+          rulesift check examples/aws_security_groups.json
+          rulesift check examples/azure_nsg.json
+          cat out/firewall_review.md
