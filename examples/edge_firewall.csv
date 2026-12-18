@@ -1,0 +1,27 @@
+Rule ID,Name,Action,Direction,Protocol,Source,Destination,Port,Enabled,Hit Count
+1,web-https,allow,in,tcp,any,203.0.113.10,443,yes,98213
+2,web-http,allow,in,tcp,any,203.0.113.10,80,yes,4410
+3,vpn,allow,in,udp,any,203.0.113.5,1194,yes,15320
+4,ssh-office,allow,in,tcp,198.51.100.0/24,10.0.1.0/24,22,yes,812
+5,rdp-temp,allow,in,tcp,any,10.0.2.15,3389,yes,37
+6,block-bad-range,deny,in,any,192.0.2.0/24,any,any,yes,120
+7,web-https-copy,allow,in,tcp,any,203.0.113.10,443,yes,0
+8,block-telnet,deny,in,tcp,any,any,23,yes,64
+9,db-replica,allow,in,tcp,10.0.0.0/8,10.0.3.20,5432,yes,22011
+10,db-partner,allow,in,tcp,any,10.0.3.20,5432,yes,291
+11,block-db-internet,deny,in,tcp,any,10.0.3.20,5432,yes,0
+12,app-ports,allow,in,tcp,any,203.0.113.20,8000-9999,yes,5120
+13,mgmt-subnet,allow,in,any,10.0.10.0/24,10.0.0.0/8,any,yes,30442
+14,mgmt-host-ssh,allow,in,tcp,10.0.10.5,10.0.1.0/24,22,yes,0
+15,legacy-ftp,allow,in,tcp,any,10.0.4.8,21,no,
+16,old-crm,allow,in,tcp,10.0.0.0/8,10.0.5.0/24,8080,yes,0
+17,smtp-in,allow,in,tcp,any,203.0.113.25,25,yes,7781
+18,dns-out,allow,out,udp,10.0.0.0/8,"8.8.8.8,1.1.1.1",53,yes,90311
+19,web-out,allow,out,tcp,10.0.0.0/8,any,"80,443",yes,120554
+20,block-smb-out,deny,out,tcp,any,any,445,yes,12
+21,ping-web,allow,in,icmp,any,203.0.113.10,,yes,310
+22,dev-tunnel,allow,in,tcp,10.0.300.0/24,10.0.7.4,8443,yes,3
+23,redis-cache,allow,in,tcp,10.0.0.0/8,10.0.6.0/24,6379,yes,9120
+24,allow-out-all,allow,out,any,10.0.0.0/8,any,any,yes,4410
+25,vendor-test,allow,in,any,any,any,any,yes,18233
+26,default-deny-in,deny,in,any,any,any,any,yes,0

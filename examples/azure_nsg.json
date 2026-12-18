@@ -1,0 +1,25 @@
+{
+  "name": "nsg-app-prod",
+  "properties": {
+    "securityRules": [
+      {"name": "Allow-HTTPS", "properties": {"priority": 100, "access": "Allow", "direction": "Inbound",
+        "protocol": "Tcp", "sourceAddressPrefix": "Internet", "destinationAddressPrefix": "10.1.0.4",
+        "destinationPortRange": "443"}},
+      {"name": "Allow-SSH-Anywhere", "properties": {"priority": 110, "access": "Allow", "direction": "Inbound",
+        "protocol": "Tcp", "sourceAddressPrefix": "*", "destinationAddressPrefix": "*",
+        "destinationPortRange": "22"}},
+      {"name": "Deny-SSH-Internet", "properties": {"priority": 120, "access": "Deny", "direction": "Inbound",
+        "protocol": "Tcp", "sourceAddressPrefix": "Internet", "destinationAddressPrefix": "*",
+        "destinationPortRange": "22"}},
+      {"name": "Allow-RDP-VNet", "properties": {"priority": 200, "access": "Allow", "direction": "Inbound",
+        "protocol": "Tcp", "sourceAddressPrefix": "VirtualNetwork", "destinationAddressPrefix": "*",
+        "destinationPortRange": "3389"}},
+      {"name": "Allow-Monitoring", "properties": {"priority": 300, "access": "Allow", "direction": "Inbound",
+        "protocol": "Tcp", "sourceAddressPrefix": "AzureMonitor", "destinationAddressPrefix": "*",
+        "destinationPortRange": "9100"}},
+      {"name": "Allow-App-Range", "properties": {"priority": 400, "access": "Allow", "direction": "Inbound",
+        "protocol": "*", "sourceAddressPrefixes": ["203.0.113.0/24", "198.51.100.0/24"],
+        "destinationAddressPrefix": "10.1.0.0/24", "destinationPortRanges": ["8080-8090", "9443"]}}
+    ]
+  }
+}
