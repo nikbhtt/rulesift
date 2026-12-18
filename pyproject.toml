@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulesift"
+version = "0.1.0"
+description = "Find shadowed, redundant, overly broad and internet-exposed rules in firewall, AWS security group and Azure NSG exports"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+rulesift = "rulesift.cli:main"
+
+[tool.setuptools]
+packages = ["rulesift"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
